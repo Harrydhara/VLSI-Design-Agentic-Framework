@@ -1,2 +1,0 @@
-RESULT: 512/512 passed
-tb.v:59: $finish called at 512000 (1ps)

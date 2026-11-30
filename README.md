@@ -8,7 +8,7 @@ The dashboard is also a self-contained course on the subject. It leads from **Le
 understand the ideas) through **Level 2 · Intermediate** (apply and analyze with guided labs on the preconfigured
 tool) to **Level 3 · Advanced** (evaluate and create your own design, testbench or prompt strategy), following
 Bloom's taxonomy, and has a **Developer view** of the code and data behind every chart. See
-[Dashboard](#dashboard) and [`docs/learning-path.md`](docs/learning-path.md).
+[Dashboard](#dashboard).
 
 ## Quick start with Docker
 
@@ -228,11 +228,9 @@ compile and synthesis success, tokens, time, and cell counts for passing designs
 Tune strategies on `dev`. Use `heldout` once, for the final comparison, with seeds you
 did not use while tuning.
 
-**Results so far:** [`docs/benchmark-report.html`](docs/benchmark-report.html) (open it in a
-browser) reports 200 gemma4:26b runs in two rounds: one-shot vs. iterative with four
-strategies (default, tb_timing, spec_first v1 and v2), with method, tables, how reliable
-the agent's own checks were, examples and caveats. Its tables and run grids are generated
-from `runs/bench/` by `python3 docs/report/build.py`; the text is in `docs/report/template.html`.
+**Results so far:** `runs/bench/dev-seeds1-5` and `runs/bench/heldout-seeds1-5` hold 200
+gemma4:26b runs: one-shot vs. iterative with four strategies (default, tb_timing, spec_first
+v1 and v2). The dashboard's **3. Benchmarks** section charts them.
 
 ## Changing the strategy
 
@@ -324,6 +322,5 @@ when adding a circuit; the dashboard relies on both.
 | `src/vlsi_agent/waveform.py` | Windowed reference-test VCD dumps, VCD parser, Plotly waveform figure |
 | `prompts/default/` | The starter agent's prompts |
 | `examples/` | Scripted replies for running without a GPU |
-| `docs/` | Reports, e.g. `benchmark-report.html` |
 | `circuits/` | Circuit specs, reference tests and fixtures |
 | `tests/` | pytest tests |

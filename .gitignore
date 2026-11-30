@@ -15,3 +15,7 @@ runs/*
 
 # Local editor/preview settings (machine-specific paths)
 .claude/launch.json
+
+# Reports and notes stay local; only the project itself is on GitHub
+docs/
+tests/test_final_report.py
