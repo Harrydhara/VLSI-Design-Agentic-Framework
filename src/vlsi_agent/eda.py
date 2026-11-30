@@ -317,7 +317,8 @@ def synthesize(tools: ToolsConfig, workdir: Path, sources: Sequence[str], top: s
     if run.returncode != 0 or run.timed_out or not stat_file.is_file():
         return SynthResult(False, None, {}, 0, warnings, run)
 
-    design = json.loads(stat_file.read_text())["design"]
+    # Yosys leaves "design" out when nothing is left after synthesis, e.g. a module with an empty body.
+    design = json.loads(stat_file.read_text()).get("design", {})
     by_type = {str(k): int(v) for k, v in design.get("num_cells_by_type", {}).items()}
     latches = sum(n for cell, n in by_type.items() if "DLATCH" in cell.upper())
-    return SynthResult(True, int(design["num_cells"]), by_type, latches, warnings, run)
+    return SynthResult(True, int(design.get("num_cells", 0)), by_type, latches, warnings, run)

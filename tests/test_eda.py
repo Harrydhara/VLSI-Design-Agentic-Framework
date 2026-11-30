@@ -280,6 +280,14 @@ def test_latch_is_counted(tmp_path):
 
 
 @integration
+def test_empty_module_synthesizes_to_zero_cells(tmp_path):
+    # Level 3's "module header only" start: Yosys' stat -json then has no "design" entry.
+    put(tmp_path, {"design.v": "module e(input a, output y);\n  // Your design goes here.\nendmodule\n"})
+    syn = eda.synthesize(TOOLS, tmp_path, ["design.v"], top="e")
+    assert syn.ok and syn.cells == 0 and syn.latches == 0
+
+
+@integration
 def test_wrong_top_module_fails_synthesis(tmp_path):
     put(tmp_path, {"design.v": ADDER_OK})
     syn = eda.synthesize(TOOLS, tmp_path, ["design.v"], top="nosuch")
