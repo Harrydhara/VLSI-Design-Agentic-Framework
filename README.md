@@ -23,6 +23,16 @@ cd VLSI-Design-Agentic-Framework
 docker compose up -d
 ```
 
+**What you need.** Only new runs with the model need a GPU; gemma4:26b takes about 17 GB.
+
+| Your computer | Command | What works |
+|---|---|---|
+| NVIDIA GPU, 24 GB | `docker compose up -d` | Everything, at full speed |
+| NVIDIA GPU, under 24 GB | `docker compose up -d` | Everything, but model runs are slower: Ollama runs the part of the model that doesn't fit on the GPU on the CPU, which needs about 24 GB of RAM. Not tested by us |
+| No NVIDIA GPU | `docker compose up -d --no-deps app` | Everything except new runs with gemma4: the lessons, the four labs, every recorded run and its waveforms, Edit & re-test, your own designs in Level 3, the benchmark charts, Compare, and the scripted demo of the agent loop |
+
+Without a GPU, the Ollama container cannot start, so `--no-deps` starts the dashboard on its own.
+
 Then open http://localhost:7860. The first `up` downloads the app image from GitHub's
 container registry (`ghcr.io/harrydhara/vlsi-design-agentic-framework`, published by
 `.github/workflows/docker-image.yml` after its tests pass) or, if it cannot, builds it here
