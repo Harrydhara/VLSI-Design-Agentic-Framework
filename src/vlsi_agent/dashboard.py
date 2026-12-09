@@ -681,7 +681,9 @@ def build_app(config: Config | None = None):
                             log = gr.Textbox(label="Agent and tool log", lines=14, max_lines=30, interactive=False,
                                              autoscroll=True)
 
-                with gr.Accordion("2. Results", open=False) as results_section:
+                # Open at load: Gradio 5 measures a tab bar once, and one first drawn inside a closed accordion
+                # stays collapsed into its "..." menu after the accordion opens. Same for "Inside one run" below.
+                with gr.Accordion("2. Results", open=True) as results_section:
                     with gr.Row():
                         run_picker = gr.Dropdown(list_runs(), value=None, label="Run (newest first)", filterable=True,
                                                  scale=5)
@@ -838,7 +840,7 @@ def build_app(config: Config | None = None):
                     source_info = gr.Markdown(source_note)
                     source_code = gr.Code(source_text, language=source_language, label="Source (read-only)",
                                           interactive=False)
-                with gr.Accordion("Inside one run: events, timing, messages, files", open=False):
+                with gr.Accordion("Inside one run: events, timing, messages, files", open=True):
                     with gr.Row():
                         dev_run = gr.Dropdown(list_runs(), value=None, label="Run (newest first)", filterable=True,
                                               scale=4)
@@ -1052,8 +1054,9 @@ def build_app(config: Config | None = None):
             if _run_folder(first) is None or _run_folder(second) is None:
                 return (gr.update(), gr.update(), "The example runs are not on this machine (they are in the "
                         "repository's `runs/` folder). Choose two runs of your own.")
-            runs = list_runs()
-            return (gr.update(choices=runs, value=first), gr.update(choices=runs, value=second),
+            # Only the values: both runs are in the lists from the start, and listing every run again takes
+            # long enough (about a second on Docker Desktop) that a quick Compare click got the old values.
+            return (gr.update(value=first), gr.update(value=second),
                     "Run A is the 8-bit ALU from Lab 3, as the model left it. Run B is the same design with "
                     "`signed` added on two lines. Press **Compare**.")
 
