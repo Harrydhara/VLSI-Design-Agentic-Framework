@@ -3,7 +3,7 @@
 **ECE 425/525 final project.** Harish Kumar Dharavath, Afsah Sharaf Khan and Harper Emerson Gibbs, School of
 Electrical, Computing and Software Engineering, University of Arizona. Instructor: Jyotikrishna Dass.
 
-- **Demo video:** _link to be added_
+- **Demo video:** [watch on Google Drive](https://drive.google.com/file/d/1_CS_bas3zPC-M3ZVa0vwWyT5Z39ah0E7/view?usp=sharing)
 - **Live site:** there is no hosted copy, because new runs need a GPU. One command starts it on your own computer
   (see [Quick start with Docker](#quick-start-with-docker)); then open http://localhost:7860. Without a GPU,
   everything except new model runs works.
