@@ -1,5 +1,19 @@
 # VLSI Design Agent
 
+**ECE 425/525 final project.** Harish Kumar Dharavath, Afsah Sharaf Khan and Harper Emerson Gibbs, School of
+Electrical, Computing and Software Engineering, University of Arizona. Instructor: Jyotikrishna Dass.
+
+- **Demo video:** _link to be added_
+- **Live site:** there is no hosted copy, because new runs need a GPU. One command starts it on your own computer
+  (see [Quick start with Docker](#quick-start-with-docker)); then open http://localhost:7860. Without a GPU,
+  everything except new model runs works.
+
+![The dashboard on a run of an 8-bit ALU: (A) the learning path, (B) each attempt's own checks next to the hidden test, (C) the attempt's detail tabs, (D) the waveform with mismatches marked](assets/dashboard.png)
+
+*Level 2 on a run of an 8-bit ALU. (A) The learning path. (B) For every attempt, the agent's own checks next to the
+hidden reference test. (C) Each attempt's design, testbench, edit & re-test, diff, mismatches, waveform, feedback and
+reply. (D) The waveform, with every mismatch marked by a dashed line.*
+
 An LLM (local Ollama, `gemma4:26b`; or MLX on a Mac) writes Verilog from a circuit spec.
 Icarus Verilog and Yosys check it, and the tool feedback drives revisions. Final scores come from reference
 tests the agent never sees.
@@ -332,5 +346,29 @@ when adding a circuit; the dashboard relies on both.
 | `src/vlsi_agent/waveform.py` | Windowed reference-test VCD dumps, VCD parser, Plotly waveform figure |
 | `prompts/default/` | The starter agent's prompts |
 | `examples/` | Scripted replies for running without a GPU |
+| `assets/` | The screenshot at the top of this README |
 | `circuits/` | Circuit specs, reference tests and fixtures |
 | `tests/` | pytest tests |
+
+## Team contributions
+
+- **Harish Kumar Dharavath** led implementation: the agent loop and model integration, the dashboard's callbacks and
+  saved-run compatibility, and the reproducible Docker deployment.
+- **Afsah Sharaf Khan** led verification: the hidden reference tests and their fixture expectations, and the
+  regression checks that every correct and faulty design behaves as intended.
+- **Harper Emerson Gibbs** led evaluation: the frozen comparison settings for the benchmark, and the benchmark and
+  latency summaries behind the results.
+
+## Acknowledgments
+
+The project builds on these third-party models and open-source tools:
+
+- **[Gemma 4](https://ai.google.dev/gemma)** (Google DeepMind), the model, as `gemma4:26b` through Ollama and
+  `gemma-4-26b-a4b-it-4bit` through MLX
+- **[Ollama](https://ollama.com)** and **[MLX LM](https://github.com/ml-explore/mlx-lm)**, which serve the model
+- **[Icarus Verilog](https://steveicarus.github.io/iverilog/)**, which compiles and simulates the Verilog
+- **[Yosys](https://yosyshq.net/yosys/)**, which synthesizes it
+- **[Gradio](https://www.gradio.app)** and **[Plotly](https://plotly.com/python/)**, the dashboard and its charts
+- **[pytest](https://pytest.org)** for the tests, and **[Docker](https://www.docker.com)** for the containers
+
+We thank our instructor, Jyotikrishna Dass, for feedback on the mid-project report that shaped the learning path.
